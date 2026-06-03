@@ -1,0 +1,77 @@
+import { cn } from '@/lib/utils';
+
+const cuisines = [
+  { id: 'korean', label: 'Korean', emoji: '🇰🇷' },
+  { id: 'american', label: 'American', emoji: '🇺🇸' },
+  { id: 'italian', label: 'Italian', emoji: '🇮🇹' },
+  { id: 'chinese', label: 'Chinese', emoji: '🇨🇳' },
+  { id: 'japanese', label: 'Japanese', emoji: '🇯🇵' },
+  { id: 'mediterranean', label: 'Mediterranean', emoji: '🇬🇷' },
+  { id: 'mexican', label: 'Mexican', emoji: '🇲🇽' },
+];
+
+const budgets = [
+  { id: 'budget', label: 'Budget Friendly', desc: 'Maximize savings' },
+  { id: 'balanced', label: 'Balanced', desc: 'Best value' },
+  { id: 'premium', label: 'Premium', desc: 'Quality first' },
+];
+
+export default function CuisineStep({ data, onChange }) {
+  const toggleCuisine = (id) => {
+    const current = data.preferred_cuisines || [];
+    onChange({
+      preferred_cuisines: current.includes(id) ? current.filter(c => c !== id) : [...current, id]
+    });
+  };
+
+  return (
+    <div className="space-y-8">
+      <div className="text-center">
+        <h2 className="text-2xl font-display font-bold">What do you love eating?</h2>
+        <p className="text-muted-foreground mt-2">We'll prioritize these cuisines in your plans</p>
+      </div>
+
+      <div className="grid grid-cols-2 gap-3">
+        {cuisines.map(({ id, label, emoji }) => {
+          const selected = (data.preferred_cuisines || []).includes(id);
+          return (
+            <button
+              key={id}
+              onClick={() => toggleCuisine(id)}
+              className={cn(
+                "flex items-center gap-3 p-4 rounded-xl border-2 transition-all",
+                selected
+                  ? "border-primary bg-primary/5"
+                  : "border-transparent bg-secondary/50 hover:bg-secondary"
+              )}
+            >
+              <span className="text-2xl">{emoji}</span>
+              <span className="font-medium">{label}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div>
+        <h3 className="font-semibold mb-3">Budget Preference</h3>
+        <div className="grid grid-cols-3 gap-3">
+          {budgets.map(({ id, label, desc }) => (
+            <button
+              key={id}
+              onClick={() => onChange({ budget_preference: id })}
+              className={cn(
+                "p-4 rounded-xl border-2 transition-all text-center",
+                data.budget_preference === id
+                  ? "border-primary bg-primary/5"
+                  : "border-transparent bg-secondary/50 hover:bg-secondary"
+              )}
+            >
+              <span className="font-medium text-sm block">{label}</span>
+              <span className="text-xs text-muted-foreground">{desc}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
